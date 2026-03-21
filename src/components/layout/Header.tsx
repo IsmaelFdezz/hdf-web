@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const logoOrg = "https://www.figma.com/api/mcp/asset/7b7602b3-31d8-4733-a638-e963fd1562d5";
+
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
 }
@@ -13,108 +15,74 @@ export default function Header({ onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white h-[70px] md:h-[90px] z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 md:px-10 h-full flex items-center justify-between">
+    <>
+      <header className="fixed top-0 left-0 right-0 h-[90px] z-50 flex items-center justify-between px-6 md:px-10">
         {/* Logo */}
-        <div className="flex items-center">
-          <div className="text-lg md:text-2xl font-bold text-[#a63a2b]">
-            HDF CAMPO
-          </div>
-        </div>
+        <img src={logoOrg} alt="HDF Campo" className="h-[30px] w-[140px] object-contain object-left" />
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-          <button
-            onClick={() => onNavigate("servicios")}
-            className="text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors"
-          >
-            Servicios
-          </button>
-          <button
-            onClick={() => onNavigate("sobre-nosotros")}
-            className="text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors"
-          >
-            Sobre nosotros
-          </button>
-          <button
-            onClick={() => onNavigate("comunidad")}
-            className="text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors"
-          >
-            Comunidad Ganadera
-          </button>
-          <button
-            onClick={() => onNavigate("sponsors")}
-            className="text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors"
-          >
-            Sponsors
-          </button>
+        {/* Desktop Nav Pill */}
+        <nav className="hidden lg:flex">
+          <div className="bg-[rgba(201,201,201,0.3)] backdrop-blur-sm flex items-center gap-[30px] px-[18px] py-[15px] rounded-[25px]">
+            {[
+              { label: "Servicios", id: "servicios" },
+              { label: "Comunidad Ganadera", id: "comunidad" },
+              { label: "Sobre nosotros", id: "sobre-nosotros" },
+              { label: "Sponsors", id: "sponsors" },
+            ].map(({ label, id }) => (
+              <button
+                key={id}
+                onClick={() => onNavigate(id)}
+                className="text-white text-[14px] font-semibold leading-[1.4] whitespace-nowrap hover:opacity-80 transition-opacity cursor-pointer"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </nav>
 
-        {/* Contact Button - Desktop */}
-        <button className="hidden md:flex bg-[#a63a2b] text-white px-4 md:px-8 py-2 md:py-3 rounded-full text-xs md:text-sm font-bold hover:bg-[#8b2f21] transition-colors items-center gap-2">
+        {/* Contacto Button */}
+        <button className="hidden lg:flex items-center gap-1 bg-[rgba(166,58,43,0.5)] text-white px-[30px] py-[10px] rounded-[25px] text-[14px] font-bold hover:bg-[rgba(166,58,43,0.7)] transition-colors cursor-pointer">
           Contácto
-          <span className="text-xs">↗</span>
+          <span className="text-[11px]">↗</span>
         </button>
 
-        {/* Hamburger Menu - Mobile */}
+        {/* Hamburger — mobile */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden flex flex-col gap-1.5 w-6 h-6 justify-center"
+          className="lg:hidden flex flex-col gap-1.5 w-9 h-9 justify-center items-center"
           aria-label="Toggle menu"
         >
-          <span
-            className={`block h-0.5 w-full bg-[#212121] transition-transform ${
-              isMenuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-full bg-[#212121] transition-opacity ${
-              isMenuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-full bg-[#212121] transition-transform ${
-              isMenuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
+          <span className={`block h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-white transition-opacity ${isMenuOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
         </button>
-      </div>
+      </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile drawer */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-[70px] left-0 right-0 bg-white shadow-lg border-t">
-          <nav className="flex flex-col px-4 py-4">
+        <div className="fixed inset-0 z-40 bg-[#212121] flex flex-col px-5 pt-[113px]">
+          {[
+            { label: "Servicios", id: "servicios" },
+            { label: "Comunidad Ganadera", id: "comunidad" },
+            { label: "Sobre nosotros", id: "sobre-nosotros" },
+            { label: "Sponsors", id: "sponsors" },
+          ].map(({ label, id }) => (
             <button
-              onClick={() => handleNavigate("servicios")}
-              className="text-left py-3 text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors border-b border-gray-100"
+              key={id}
+              onClick={() => handleNavigate(id)}
+              className="text-left py-[25px] text-white text-[20px] font-semibold border-b border-white/10"
             >
-              Servicios
+              {label}
             </button>
-            <button
-              onClick={() => handleNavigate("sobre-nosotros")}
-              className="text-left py-3 text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors border-b border-gray-100"
-            >
-              Sobre nosotros
-            </button>
-            <button
-              onClick={() => handleNavigate("comunidad")}
-              className="text-left py-3 text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors border-b border-gray-100"
-            >
-              Comunidad Ganadera
-            </button>
-            <button
-              onClick={() => handleNavigate("sponsors")}
-              className="text-left py-3 text-sm font-semibold text-[#212121] hover:text-[#a63a2b] transition-colors border-b border-gray-100"
-            >
-              Sponsors
-            </button>
-            <button className="mt-4 bg-[#a63a2b] text-white px-6 py-3 rounded-full text-sm font-bold hover:bg-[#8b2f21] transition-colors flex items-center justify-center gap-2">
-              Contácto
-              <span className="text-xs">↗</span>
-            </button>
-          </nav>
+          ))}
+          <button
+            onClick={() => setIsMenuOpen(false)}
+            className="mt-auto mb-10 bg-[rgba(166,58,43,0.5)] text-white px-8 py-[10px] rounded-[25px] text-[14px] font-bold self-start flex items-center gap-1"
+          >
+            Contácto <span className="text-[11px]">↗</span>
+          </button>
         </div>
       )}
-    </header>
+    </>
   );
 }

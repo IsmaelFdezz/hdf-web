@@ -13,13 +13,13 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="bg-[#3d1111]">
       <Header onNavigate={scrollToSection} />
       <HeroSection />
-      <ServiciosSection />
-      <SobreNosotrosSection />
-      <ComunidadSection />
       <SponsorsSection />
+      <ServiciosSection />
+      <ComunidadSection />
+      <SobreNosotrosSection />
     </div>
   );
 }
