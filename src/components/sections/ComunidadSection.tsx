@@ -1,21 +1,7 @@
-const phoneImg = "https://www.figma.com/api/mcp/asset/1e52e5af-00c7-4b06-a080-f775f001f02b";
-const verifiedIcon = "https://www.figma.com/api/mcp/asset/23629024-d83e-4289-bffb-afba8bb0ad92";
-const peopleIcon = "https://www.figma.com/api/mcp/asset/25e733df-1b14-4f45-a8a7-6cffde3b82d2";
-const logoMark = "https://www.figma.com/api/mcp/asset/e1bebf24-1031-401f-999c-1015dd87b088";
-
-const bgLogos = [
-  { top: "-10%", right: "0%", size: 240, opacity: 0.5, rotate: -158.6 },
-  { top: "-5%", right: "10%", size: 186, opacity: 0.5, rotate: -158.6 },
-  { top: "5%", right: "20%", size: 104, opacity: 0.5, rotate: -158.6 },
-  { top: "-8%", right: "28%", size: 169, opacity: 0.5, rotate: -158.6 },
-  { top: "15%", right: "5%", size: 119, opacity: 0.5, rotate: -158.6 },
-  { top: "25%", right: "18%", size: 73, opacity: 0.5, rotate: -158.6 },
-  { bottom: "5%", left: "-2%", size: 214, opacity: 0.5, rotate: 16.01 },
-  { bottom: "15%", left: "0%", size: 166, opacity: 0.5, rotate: 16.01 },
-  { bottom: "25%", left: "8%", size: 108, opacity: 0.5, rotate: 16.01 },
-  { bottom: "5%", left: "15%", size: 92, opacity: 0.5, rotate: 16.01 },
-  { bottom: "18%", left: "22%", size: 65, opacity: 0.5, rotate: 16.01 },
-];
+import celular from "../../assets/celular.png";
+import verificadoAzul from "../../assets/verificado azul.png";
+import simbolosArriba from "../../assets/simbolos arriba principal.png";
+import simbolosAbajo from "../../assets/simbolos abajo principal.png";
 
 const benefits = [
   "Acceso exclusivo a grupos de Whatsapp",
@@ -33,26 +19,18 @@ export default function ComunidadSection() {
           "radial-gradient(ellipse at 65% 50%, #668cc0 0%, #587296 25%, #4a596c 50%, #424353 75%, #3a3a3a 100%)",
       }}
     >
-      {/* Background logo marks */}
+      {/* Background symbol clusters */}
       <div className="absolute inset-0 pointer-events-none">
-        {bgLogos.map((l, i) => (
-          <img
-            key={i}
-            src={logoMark}
-            alt=""
-            className="absolute"
-            style={{
-              top: l.top,
-              bottom: (l as { bottom?: string }).bottom,
-              left: (l as { left?: string }).left,
-              right: (l as { right?: string }).right,
-              width: l.size,
-              height: l.size,
-              opacity: l.opacity,
-              transform: `rotate(${l.rotate}deg)`,
-            }}
-          />
-        ))}
+        <img
+          src={simbolosArriba}
+          alt=""
+          className="absolute top-0 right-0 w-[40%] opacity-50"
+        />
+        <img
+          src={simbolosAbajo}
+          alt=""
+          className="absolute bottom-0 left-0 w-[40%] opacity-50"
+        />
       </div>
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-16 flex flex-col lg:flex-row items-start gap-12 lg:gap-8">
@@ -72,7 +50,7 @@ export default function ComunidadSection() {
           <ul className="mt-8 flex flex-col gap-5">
             {benefits.map((b) => (
               <li key={b} className="flex items-center gap-4">
-                <img src={verifiedIcon} alt="" className="w-9 h-9 shrink-0" />
+                <img src={verificadoAzul} alt="" className="w-9 h-9 shrink-0" />
                 <span className="text-white text-[clamp(14px,1.2vw,20px)] leading-none tracking-[-0.03em]">
                   {b}
                 </span>
@@ -81,7 +59,9 @@ export default function ComunidadSection() {
           </ul>
 
           <button className="mt-10 flex items-center gap-3 bg-[rgba(102,140,192,0.5)] text-white px-5 py-4 rounded-full text-[clamp(16px,1.5vw,24px)] font-bold tracking-[-0.03em] hover:bg-[rgba(102,140,192,0.7)] transition-colors cursor-pointer">
-            <img src={peopleIcon} alt="" className="w-9 h-9" />
+            <svg className="w-9 h-9 shrink-0" viewBox="0 0 36 36" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 18c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-12 0c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5zm12 0c-.42 0-.87.03-1.38.08C24.24 21.15 25 22.77 25 25v2h8v-2c0-3.33-6.67-5-9-5z"/>
+            </svg>
             Unirse vía Whatsapp
           </button>
         </div>
@@ -89,13 +69,13 @@ export default function ComunidadSection() {
         {/* Right — phone image */}
         <div className="hidden lg:flex flex-1 justify-center items-center">
           <div
-            className="rounded-[30px] overflow-hidden shadow-[10px_20px_25px_rgba(0,0,0,0.25)]"
+            className="rounded-[30px] overflow-hidden"
             style={{ transform: "rotate(5.75deg)" }}
           >
             <img
-              src={phoneImg}
+              src={celular}
               alt="Comunidad Ganadera app"
-              className="w-[294px] object-cover"
+              className="w-[350px] object-cover"
             />
           </div>
         </div>

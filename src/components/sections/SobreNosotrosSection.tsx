@@ -1,6 +1,6 @@
-const photo1 = "https://www.figma.com/api/mcp/asset/379b4a08-b4bc-40aa-97d1-4b470f5b63c0";
-const photo2 = "https://www.figma.com/api/mcp/asset/de9275aa-d884-4c37-9f61-a633f2dd8bdb";
-const verifiedIcon = "https://www.figma.com/api/mcp/asset/23629024-d83e-4289-bffb-afba8bb0ad92";
+import equipoHdf from "../../assets/equipo hdp.png";
+import imagenPapa from "../../assets/imagen papa.png";
+import verificadoRojo from "../../assets/verificado rojo.png";
 
 const benefits = [
   "Presencia real en el campo",
@@ -55,7 +55,7 @@ export default function SobreNosotrosSection() {
           <ul className="mt-8 flex flex-col gap-5">
             {benefits.map((b) => (
               <li key={b} className="flex items-center gap-4">
-                <img src={verifiedIcon} alt="" className="w-9 h-9 shrink-0" />
+                <img src={verificadoRojo} alt="" className="w-9 h-9 shrink-0" />
                 <span className="text-white text-[clamp(14px,1.2vw,20px)] leading-none tracking-[-0.03em]">
                   {b}
                 </span>
@@ -66,19 +66,17 @@ export default function SobreNosotrosSection() {
 
         {/* Right — photos */}
         <div className="hidden lg:flex flex-1 relative min-h-[620px] justify-center items-center">
-          {/* Photo 2 (background, tilted) */}
+          {/* Background photo, tilted */}
           <div
-            className="absolute top-[0px] left-[80px] w-[386px] h-[386px] rounded-[40px] overflow-hidden shadow-[2px_5px_10px_rgba(0,0,0,0.25)]"
+            className="absolute top-[0px] left-[80px] w-[386px] h-[386px] z-10"
             style={{ transform: "rotate(11.51deg)" }}
           >
-            <img src={photo2} alt="" className="w-full h-full object-cover" />
+            <img src={imagenPapa} alt="" className="w-full h-full object-contain drop-shadow-xl" />
           </div>
 
-          {/* Photo 1 (foreground) */}
-          <div
-            className="absolute top-[230px] left-[170px] w-[352px] h-[352px] rounded-[40px] overflow-hidden shadow-[2px_5px_10px_rgba(0,0,0,0.25)]"
-          >
-            <img src={photo1} alt="" className="w-full h-full object-cover" />
+          {/* Foreground photo */}
+          <div className="absolute top-[230px] left-[170px] w-[352px] h-[352px]">
+            <img src={equipoHdf} alt="" className="w-full h-full object-contain drop-shadow-xl" />
           </div>
 
           {/* +20 años badge */}

@@ -1,24 +1,29 @@
+import vectorMkt from "../../assets/vector mkt.png";
+import vectorWeb from "../../assets/vector web.png";
+import vectorContenido from "../../assets/vector contenido.png";
+import vectorDiseno from "../../assets/vector diseño.png";
+
 const services = [
   {
-    icon: "https://www.figma.com/api/mcp/asset/2bdc4934-4597-4372-bef0-2af0b1e9af61",
+    icon: vectorMkt,
     title: "Marketing & Publicidad",
     description:
       "Estrategias digitales pensadas para el campo.\nDesde campañas y redes hasta contenidos que generan resultados.",
   },
   {
-    icon: "https://www.figma.com/api/mcp/asset/162691f0-6a35-47d4-908d-a2bbff0851f4",
+    icon: vectorWeb,
     title: "Desarrollo Web & Apps",
     description:
       "Sitios y herramientas digitales para potenciar tu marca.\nDiseño moderno, adaptable y enfocado en resultados.",
   },
   {
-    icon: "https://www.figma.com/api/mcp/asset/3b27a9dd-1666-42f2-b062-40cca2465bb8",
+    icon: vectorContenido,
     title: "Contenido & Comunicación",
     description:
       "Producimos contenido visual, fotográfico y audiovisual para el agro.\nCreamos videos/reels dinámicos para redes sociales.",
   },
   {
-    icon: "https://www.figma.com/api/mcp/asset/fbdeab6c-254e-4722-b11e-58f3a516ec4f",
+    icon: vectorDiseno,
     title: "Diseño & Branding",
     description:
       "Creamos identidades visuales que comunican la esencia del campo.\nLogos, manuales de marca y piezas gráficas que reflejan autenticidad y profesionalismo.",

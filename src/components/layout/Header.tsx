@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-const logoOrg = "https://www.figma.com/api/mcp/asset/7b7602b3-31d8-4733-a638-e963fd1562d5";
+import logoOrg from "../../assets/logo hdf.png";
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;

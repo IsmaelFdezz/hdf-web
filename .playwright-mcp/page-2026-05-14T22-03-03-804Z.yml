@@ -1,0 +1,84 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - img "HDF Campo" [ref=e5]
+    - navigation [ref=e6]:
+      - generic [ref=e7]:
+        - button "Servicios" [ref=e8] [cursor=pointer]
+        - button "Comunidad Ganadera" [ref=e9] [cursor=pointer]
+        - button "Sobre nosotros" [ref=e10] [cursor=pointer]
+        - button "Sponsors" [ref=e11] [cursor=pointer]
+    - button "Contácto ↗" [ref=e12] [cursor=pointer]:
+      - text: Contácto
+      - generic [ref=e13]: ↗
+  - generic [ref=e15]:
+    - heading "Potenciamos la acción del campo" [level=1] [ref=e16]:
+      - text: Potenciamos la
+      - text: acción del campo
+    - paragraph [ref=e17]: +30.000 Contáctos
+  - generic [ref=e19]:
+    - heading "Ellos confían en nosotros" [level=2] [ref=e20]
+    - generic [ref=e21]:
+      - img "Physis" [ref=e22]
+      - img "ACA" [ref=e23]
+      - img "Farmquip" [ref=e24]
+      - img "Colombo" [ref=e25]
+      - img "La Pelada" [ref=e26]
+  - generic [ref=e29]:
+    - heading "Servicios que conectan al agro con el mundo digital." [level=2] [ref=e30]:
+      - text: Servicios que conectan
+      - text: al agro con el mundo digital.
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - paragraph [ref=e34]: Marketing & Publicidad
+        - paragraph [ref=e35]: Estrategias digitales pensadas para el campo. Desde campañas y redes hasta contenidos que generan resultados.
+      - generic [ref=e37]:
+        - paragraph [ref=e38]: Desarrollo Web & Apps
+        - paragraph [ref=e39]: Sitios y herramientas digitales para potenciar tu marca. Diseño moderno, adaptable y enfocado en resultados.
+      - generic [ref=e41]:
+        - paragraph [ref=e42]: Contenido & Comunicación
+        - paragraph [ref=e43]: Producimos contenido visual, fotográfico y audiovisual para el agro. Creamos videos/reels dinámicos para redes sociales.
+      - generic [ref=e45]:
+        - paragraph [ref=e46]: Diseño & Branding
+        - paragraph [ref=e47]: Creamos identidades visuales que comunican la esencia del campo. Logos, manuales de marca y piezas gráficas que reflejan autenticidad y profesionalismo.
+    - paragraph [ref=e48]:
+      - generic [ref=e49]: ¿Querés potenciar tu marca en el sector agro?
+      - text: Contactános
+  - generic [ref=e51]:
+    - generic [ref=e52]:
+      - heading "Comunidad Ganadera" [level=2] [ref=e53]:
+        - text: Comunidad
+        - text: Ganadera
+      - paragraph [ref=e54]: Formá parte del grupo de networking más influyente del sector. Compartí experiencias, accedé a precios de referencia y conectá con los protagonistas del campo argentino.
+      - list [ref=e55]:
+        - listitem [ref=e56]:
+          - generic [ref=e57]: Acceso exclusivo a grupos de Whatsapp
+        - listitem [ref=e58]:
+          - generic [ref=e59]: Reportes semanales del mercado ganadero
+        - listitem [ref=e60]:
+          - generic [ref=e61]: Invitaciones a eventos, expos & remates
+      - button "Unirse vía Whatsapp" [ref=e62] [cursor=pointer]:
+        - img [ref=e63]
+        - text: Unirse vía Whatsapp
+    - img "Comunidad Ganadera app" [ref=e67]
+  - generic [ref=e69]:
+    - generic [ref=e70]:
+      - generic [ref=e72]: QUIÉNES SOMOS
+      - heading "Presencia en el campo, resultados en las redes." [level=2] [ref=e73]:
+        - text: Presencia en el campo,
+        - text: resultados en las redes.
+      - generic [ref=e74]:
+        - paragraph [ref=e75]: "HDF Campo nace de algo muy simple: conocemos el campo desde adentro y entendemos cómo comunicarlo."
+        - paragraph [ref=e76]: No hablamos desde afuera. Sabemos cómo se vive un remate, cómo se mueve el productor y qué necesita ver para confiar.
+        - paragraph [ref=e77]: Por eso trabajamos conectando marcas con el sector ganadero de forma directa, clara y efectiva.
+        - paragraph [ref=e78]: "Nuestra misión es lograr que cada mensaje llegue donde realmente importa: al productor."
+      - list [ref=e79]:
+        - listitem [ref=e80]:
+          - generic [ref=e81]: Presencia real en el campo
+        - listitem [ref=e82]:
+          - generic [ref=e83]: Audiencia 100% agroganadera
+        - listitem [ref=e84]:
+          - generic [ref=e85]: Contenido que genera resultados
+    - generic [ref=e89]:
+      - paragraph [ref=e90]: +20 años
+      - paragraph [ref=e91]: ACOMPAÑANDO AL
+      - paragraph [ref=e92]: CAMPO ARGENTINO

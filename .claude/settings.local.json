@@ -7,5 +7,6 @@
       "Bash(npx tsc:*)",
       "Bash(npm run:*)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": ["playwright"]
 }
