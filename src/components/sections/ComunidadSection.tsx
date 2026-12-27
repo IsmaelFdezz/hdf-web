@@ -1,7 +1,7 @@
-const phoneImg = "https://www.figma.com/api/mcp/asset/1e52e5af-00c7-4b06-a080-f775f001f02b";
-const verifiedIcon = "https://www.figma.com/api/mcp/asset/23629024-d83e-4289-bffb-afba8bb0ad92";
-const peopleIcon = "https://www.figma.com/api/mcp/asset/25e733df-1b14-4f45-a8a7-6cffde3b82d2";
-const logoMark = "https://www.figma.com/api/mcp/asset/e1bebf24-1031-401f-999c-1015dd87b088";
+import phoneImg from "../../assets/images/phone-comunidad.png";
+import verifiedIcon from "../../assets/icons/verified-blue.svg";
+import peopleIcon from "../../assets/icons/people.svg";
+import logoMark from "../../assets/icons/logo-mark-white.svg";
 
 const bgLogos = [
   { top: "-10%", right: "0%", size: 240, opacity: 0.5, rotate: -158.6 },
@@ -27,7 +27,7 @@ export default function ComunidadSection() {
   return (
     <section
       id="comunidad"
-      className="relative overflow-hidden py-20 md:py-28"
+      className="relative -mt-10 overflow-hidden pt-30 pb-30 md:pt-38 md:pb-38"
       style={{
         background:
           "radial-gradient(ellipse at 65% 50%, #668cc0 0%, #587296 25%, #4a596c 50%, #424353 75%, #3a3a3a 100%)",
@@ -58,7 +58,7 @@ export default function ComunidadSection() {
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 md:px-16 flex flex-col lg:flex-row items-start gap-12 lg:gap-8">
         {/* Left — content */}
         <div className="flex-1">
-          <h2 className="font-black text-white leading-none tracking-[-0.05em] text-[clamp(52px,8vw,128px)]">
+          <h2 className="font-black text-white/90 leading-none tracking-[-0.05em] text-[clamp(52px,8vw,128px)]">
             Comunidad
             <br />
             Ganadera
@@ -72,7 +72,9 @@ export default function ComunidadSection() {
           <ul className="mt-8 flex flex-col gap-5">
             {benefits.map((b) => (
               <li key={b} className="flex items-center gap-4">
-                <img src={verifiedIcon} alt="" className="w-9 h-9 shrink-0" />
+                <span className="size-9 shrink-0 flex items-center justify-center">
+                  <img src={verifiedIcon} alt="" className="w-[33px] h-[31.5px]" />
+                </span>
                 <span className="text-white text-[clamp(14px,1.2vw,20px)] leading-none tracking-[-0.03em]">
                   {b}
                 </span>
@@ -80,7 +82,7 @@ export default function ComunidadSection() {
             ))}
           </ul>
 
-          <button className="mt-10 flex items-center gap-3 bg-[rgba(102,140,192,0.5)] text-white px-5 py-4 rounded-full text-[clamp(16px,1.5vw,24px)] font-bold tracking-[-0.03em] hover:bg-[rgba(102,140,192,0.7)] transition-colors cursor-pointer">
+          <button className="mt-10 flex items-center justify-center gap-[10px] bg-[rgba(102,140,192,0.5)] text-white px-[22px] py-4 rounded-[100px] text-[clamp(16px,1.5vw,24px)] font-bold tracking-[-0.03em] hover:bg-[rgba(102,140,192,0.7)] transition-colors cursor-pointer">
             <img src={peopleIcon} alt="" className="w-9 h-9" />
             Unirse vía Whatsapp
           </button>
@@ -89,13 +91,13 @@ export default function ComunidadSection() {
         {/* Right — phone image */}
         <div className="hidden lg:flex flex-1 justify-center items-center">
           <div
-            className="rounded-[30px] overflow-hidden shadow-[10px_20px_25px_rgba(0,0,0,0.25)]"
+            className="shadow-[10px_20px_25px_rgba(0,0,0,0.25)]"
             style={{ transform: "rotate(5.75deg)" }}
           >
             <img
               src={phoneImg}
               alt="Comunidad Ganadera app"
-              className="w-[294px] object-cover"
+              className="w-[294px] h-[656px] object-cover"
             />
           </div>
         </div>

@@ -23,7 +23,7 @@ There are no tests configured in this project.
 src/
 ├── components/
 │   ├── layout/      # Header with responsive hamburger menu and smooth-scroll nav
-│   └── sections/    # One component per page section (Hero, Servicios, SobreNosotros, Comunidad, Sponsors)
+│   └── sections/    # One component per page section (Hero, Sponsors, Servicios, Comunidad, SobreNosotros, Contacto)
 ├── App.tsx          # Root: defines scrollToSection() and passes it as prop to Header
 ├── main.tsx         # Entry point
 └── index.css        # Global styles / Tailwind imports
@@ -31,7 +31,7 @@ src/
 
 ### Navigation Pattern
 
-`App.tsx` provides a `scrollToSection(id: string)` function that drives all navigation. Each section component receives an `id` attribute (e.g. `servicios`, `sobre-nosotros`, `comunidad`, `sponsors`). The `Header` receives `scrollToSection` as a prop and calls it on nav link clicks.
+`App.tsx` provides a `scrollToSection(id: string)` function that drives all navigation. Each section component receives an `id` attribute (e.g. `servicios`, `sobre-nosotros`, `comunidad`, `sponsors`, `contacto`). The `Header` receives `scrollToSection` as a prop and calls it on nav link clicks.
 
 ### Design Tokens
 

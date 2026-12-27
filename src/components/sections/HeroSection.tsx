@@ -1,4 +1,4 @@
-const logoMark = "https://www.figma.com/api/mcp/asset/e1bebf24-1031-401f-999c-1015dd87b088";
+import logoMark from "../../assets/icons/logo-mark-white.svg";
 
 const bgLogos = [
   // top-right cluster
@@ -53,11 +53,8 @@ export default function HeroSection() {
       </div>
 
       {/* Main content */}
-      <div className="relative text-center text-white px-4 z-10">
-        <h1
-          className="font-black leading-none tracking-[-0.05em] text-[clamp(52px,10vw,128px)]"
-          style={{ opacity: 0.9 }}
-        >
+      <div className="relative text-center text-white/80 px-4 z-10">
+        <h1 className="font-black leading-none tracking-[-0.05em] text-[clamp(52px,10vw,128px)]">
           Potenciamos la
           <br />
           acción del campo

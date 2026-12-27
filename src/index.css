@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
-* {
-  font-family: 'DM Sans', sans-serif;
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }

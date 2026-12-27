@@ -1,10 +1,20 @@
 import { useState } from "react";
-
-const logoOrg = "https://www.figma.com/api/mcp/asset/7b7602b3-31d8-4733-a638-e963fd1562d5";
+import logoOrg from "../../assets/images/logo-hdf-campo.png";
+import logoMarkRed from "../../assets/icons/logo-mark-red.svg";
+import arrowUpRight from "../../assets/icons/arrow-up-right.svg";
+import menuIcon from "../../assets/icons/menu.svg";
+import closeIcon from "../../assets/icons/close.svg";
 
 interface HeaderProps {
   onNavigate: (sectionId: string) => void;
 }
+
+const navItems = [
+  { label: "Servicios", id: "servicios" },
+  { label: "Comunidad Ganadera", id: "comunidad" },
+  { label: "Sobre nosotros", id: "sobre-nosotros" },
+  { label: "Sponsors", id: "sponsors" },
+];
 
 export default function Header({ onNavigate }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,19 +26,14 @@ export default function Header({ onNavigate }: HeaderProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 h-[90px] z-50 flex items-center justify-between px-6 md:px-10">
+      <header className="fixed top-0 left-0 right-0 h-[90px] z-50 flex items-center justify-between px-5 md:px-10">
         {/* Logo */}
-        <img src={logoOrg} alt="HDF Campo" className="h-[30px] w-[140px] object-contain object-left" />
+        <img src={logoOrg} alt="HDF Campo" className="h-[30px] w-[140px] object-cover" />
 
         {/* Desktop Nav Pill */}
-        <nav className="hidden lg:flex">
-          <div className="bg-[rgba(201,201,201,0.3)] backdrop-blur-sm flex items-center gap-[30px] px-[18px] py-[15px] rounded-[25px]">
-            {[
-              { label: "Servicios", id: "servicios" },
-              { label: "Comunidad Ganadera", id: "comunidad" },
-              { label: "Sobre nosotros", id: "sobre-nosotros" },
-              { label: "Sponsors", id: "sponsors" },
-            ].map(({ label, id }) => (
+        <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2">
+          <div className="bg-[rgba(201,201,201,0.3)] backdrop-blur-sm flex items-center justify-center gap-[30px] w-[544px] px-[18px] py-[15px] rounded-[25px]">
+            {navItems.map(({ label, id }) => (
               <button
                 key={id}
                 onClick={() => onNavigate(id)}
@@ -41,46 +46,60 @@ export default function Header({ onNavigate }: HeaderProps) {
         </nav>
 
         {/* Contacto Button */}
-        <button className="hidden lg:flex items-center gap-1 bg-[rgba(166,58,43,0.5)] text-white px-[30px] py-[10px] rounded-[25px] text-[14px] font-bold hover:bg-[rgba(166,58,43,0.7)] transition-colors cursor-pointer">
+        <button
+          onClick={() => onNavigate("contacto")}
+          className="hidden lg:flex items-center gap-[2px] h-[50px] bg-[rgba(166,58,43,0.5)] text-white px-[30px] py-[10px] rounded-[25px] text-[14px] font-bold leading-[1.4] tracking-[-0.025em] hover:bg-[rgba(166,58,43,0.7)] transition-colors cursor-pointer"
+        >
           Contácto
-          <span className="text-[11px]">↗</span>
+          <img src={arrowUpRight} alt="" className="w-[6px] h-[6px]" />
         </button>
 
         {/* Hamburger — mobile */}
         <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden flex flex-col gap-1.5 w-9 h-9 justify-center items-center"
-          aria-label="Toggle menu"
+          onClick={() => setIsMenuOpen(true)}
+          className="lg:hidden size-[38px] cursor-pointer"
+          aria-label="Abrir menú"
         >
-          <span className={`block h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-white transition-opacity ${isMenuOpen ? "opacity-0" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-white transition-transform ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          <img src={menuIcon} alt="" className="size-full" />
         </button>
       </header>
 
       {/* Mobile drawer */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#212121] flex flex-col px-5 pt-[113px]">
-          {[
-            { label: "Servicios", id: "servicios" },
-            { label: "Comunidad Ganadera", id: "comunidad" },
-            { label: "Sobre nosotros", id: "sobre-nosotros" },
-            { label: "Sponsors", id: "sponsors" },
-          ].map(({ label, id }) => (
-            <button
-              key={id}
-              onClick={() => handleNavigate(id)}
-              className="text-left py-[25px] text-white text-[20px] font-semibold border-b border-white/10"
-            >
-              {label}
-            </button>
-          ))}
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="mt-auto mb-10 bg-[rgba(166,58,43,0.5)] text-white px-8 py-[10px] rounded-[25px] text-[14px] font-bold self-start flex items-center gap-1"
+        <div className="lg:hidden fixed inset-0 z-[60] bg-black/40" onClick={() => setIsMenuOpen(false)}>
+          <div
+            className="bg-white rounded-b-[35px] px-5 pt-[26px] pb-8"
+            onClick={(e) => e.stopPropagation()}
           >
-            Contácto <span className="text-[11px]">↗</span>
-          </button>
+            <div className="flex items-center justify-between">
+              <img src={logoMarkRed} alt="HDF Campo" className="size-[38px]" />
+              <button
+                onClick={() => setIsMenuOpen(false)}
+                className="size-6 cursor-pointer"
+                aria-label="Cerrar menú"
+              >
+                <img src={closeIcon} alt="" className="size-full" />
+              </button>
+            </div>
+            <div className="mt-[49px] flex flex-col">
+              {navItems.map(({ label, id }) => (
+                <button
+                  key={id}
+                  onClick={() => handleNavigate(id)}
+                  className="h-[70px] text-left text-black text-[14px] font-semibold leading-[1.4] border-b border-[#d3d3d3] cursor-pointer"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={() => handleNavigate("contacto")}
+              className="mt-[21px] h-10 w-[132px] bg-[#a63a2b] text-white px-[30px] py-[10px] rounded-[25px] text-[14px] font-bold leading-[1.4] tracking-[-0.025em] flex items-center justify-center gap-[2px] cursor-pointer"
+            >
+              Contácto
+              <img src={arrowUpRight} alt="" className="w-[6px] h-[6px]" />
+            </button>
+          </div>
         </div>
       )}
     </>

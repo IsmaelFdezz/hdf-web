@@ -1,6 +1,6 @@
-const photo1 = "https://www.figma.com/api/mcp/asset/379b4a08-b4bc-40aa-97d1-4b470f5b63c0";
-const photo2 = "https://www.figma.com/api/mcp/asset/de9275aa-d884-4c37-9f61-a633f2dd8bdb";
-const verifiedIcon = "https://www.figma.com/api/mcp/asset/23629024-d83e-4289-bffb-afba8bb0ad92";
+import photo1 from "../../assets/images/quienes-somos-1.png";
+import photo2 from "../../assets/images/quienes-somos-2.jpg";
+import verifiedIcon from "../../assets/icons/verified-red.svg";
 
 const benefits = [
   "Presencia real en el campo",
@@ -12,7 +12,7 @@ export default function SobreNosotrosSection() {
   return (
     <section
       id="sobre-nosotros"
-      className="rounded-[40px] overflow-hidden mx-0 py-20 md:py-28"
+      className="relative z-10 -mt-10 rounded-[40px] overflow-hidden py-20 md:py-28"
       style={{
         background:
           "radial-gradient(ellipse at 75% 54%, #3c3c3c 0%, #212121 100%)",
@@ -33,7 +33,7 @@ export default function SobreNosotrosSection() {
             resultados en las redes.
           </h2>
 
-          <div className="text-white text-[clamp(14px,1.5vw,24px)] leading-none tracking-[-0.03em] space-y-4 max-w-[590px]">
+          <div className="text-white text-[clamp(14px,1.5vw,24px)] leading-none tracking-[-0.03em] space-y-6 max-w-[590px]">
             <p>
               HDF Campo nace de algo muy simple: conocemos el campo desde
               adentro y entendemos cómo comunicarlo.
@@ -55,7 +55,9 @@ export default function SobreNosotrosSection() {
           <ul className="mt-8 flex flex-col gap-5">
             {benefits.map((b) => (
               <li key={b} className="flex items-center gap-4">
-                <img src={verifiedIcon} alt="" className="w-9 h-9 shrink-0" />
+                <span className="size-9 shrink-0 flex items-center justify-center">
+                  <img src={verifiedIcon} alt="" className="w-[33px] h-[31.5px]" />
+                </span>
                 <span className="text-white text-[clamp(14px,1.2vw,20px)] leading-none tracking-[-0.03em]">
                   {b}
                 </span>
